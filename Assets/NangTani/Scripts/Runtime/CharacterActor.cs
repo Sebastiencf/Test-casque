@@ -25,21 +25,32 @@ namespace NangTani
         Quaternion _visualBaseRot;
         float _seed;
         bool _wasTrembling;
+        bool _baseCaptured;
 
         void Awake()
         {
             if (visual == null && transform.childCount > 0) visual = transform.GetChild(0);
-            if (visual != null)
-            {
-                _visualBasePos = visual.localPosition;
-                _visualBaseRot = visual.localRotation;
-            }
+            EnsureBasePose();
             _seed = Random.value * 50f;
+        }
+
+        void EnsureBasePose()
+        {
+            if (_baseCaptured || visual == null) return;
+            _visualBasePos = visual.localPosition;
+            _visualBaseRot = visual.localRotation;
+            _baseCaptured = true;
         }
 
         /// <summary>Place le personnage sur un repere (position + orientation).</summary>
         public void Place(Transform spot)
         {
+            EnsureBasePose();
+            if (visual != null)
+            {
+                visual.localPosition = _visualBasePos;
+                visual.localRotation = _visualBaseRot;
+            }
             transform.SetPositionAndRotation(spot.position, spot.rotation);
         }
 

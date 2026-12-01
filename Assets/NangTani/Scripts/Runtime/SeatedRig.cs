@@ -2,6 +2,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 
 namespace NangTani
@@ -67,10 +68,20 @@ namespace NangTani
             foreach (var provider in origin.GetComponentsInChildren<LocomotionProvider>(true))
                 provider.enabled = false;
 
+            foreach (var interactor in origin.GetComponentsInChildren<XRBaseInteractor>(true))
+                interactor.enabled = false;
+
+            foreach (var line in origin.GetComponentsInChildren<LineRenderer>(true))
+                line.enabled = false;
+
             foreach (var t in origin.GetComponentsInChildren<Transform>(true))
             {
-                if (t != null && t.name.IndexOf("Teleport", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                if (t == null) continue;
+                if (t.name.IndexOf("Teleport", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    t.name.IndexOf("Callout", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
                     t.gameObject.SetActive(false);
+                }
             }
         }
 

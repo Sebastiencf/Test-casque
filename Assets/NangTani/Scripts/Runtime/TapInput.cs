@@ -11,9 +11,12 @@ namespace NangTani
     /// </summary>
     public class TapInput : MonoBehaviour
     {
+        const float DebounceSeconds = 0.15f;
+
         InputAction _tap;
         bool _armed;
         bool _pressed;
+        float _lastPressTime = -1f;
 
         public bool Tapped { get; private set; }
         public bool TimedOut { get; private set; }
@@ -26,10 +29,8 @@ namespace NangTani
             _tap = new InputAction("NangTani_Tap", InputActionType.Button);
             _tap.AddBinding("<XRController>{RightHand}/{TriggerButton}");
             _tap.AddBinding("<XRController>{LeftHand}/{TriggerButton}");
-            _tap.AddBinding("<XRController>{RightHand}/triggerPressed");
-            _tap.AddBinding("<XRController>{LeftHand}/triggerPressed");
             _tap.AddBinding("<Keyboard>/space");
-            _tap.AddBinding("<Mouse>/leftButton");
+            if (!Application.isEditor) _tap.AddBinding("<Mouse>/leftButton");
             _tap.AddBinding("<Gamepad>/buttonSouth");
             _tap.performed += OnPerformed;
         }
@@ -46,6 +47,8 @@ namespace NangTani
 
         void OnPerformed(InputAction.CallbackContext ctx)
         {
+            if (Time.unscaledTime - _lastPressTime < DebounceSeconds) return;
+            _lastPressTime = Time.unscaledTime;
             PressCount++;
             if (_armed) _pressed = true;
         }
