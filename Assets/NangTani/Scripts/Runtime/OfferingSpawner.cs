@@ -16,10 +16,33 @@ namespace NangTani
 
         public bool Revealed { get; private set; }
 
+        Vector3 _basePos;
+        Vector3 _baseScale = Vector3.one;
+        bool _baseCaptured;
+
+        void Awake()
+        {
+            EnsureBaseTransform();
+        }
+
+        void EnsureBaseTransform()
+        {
+            if (_baseCaptured || offeringsRoot == null) return;
+            _basePos = offeringsRoot.transform.position;
+            _baseScale = offeringsRoot.transform.localScale;
+            _baseCaptured = true;
+        }
+
         public void Hide()
         {
+            EnsureBaseTransform();
             Revealed = false;
-            if (offeringsRoot != null) offeringsRoot.SetActive(false);
+            if (offeringsRoot != null)
+            {
+                offeringsRoot.transform.position = _basePos;
+                offeringsRoot.transform.localScale = _baseScale;
+                offeringsRoot.SetActive(false);
+            }
             if (smoke != null) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (emberLight != null) emberLight.intensity = 0f;
         }
@@ -28,9 +51,10 @@ namespace NangTani
         {
             if (offeringsRoot == null) yield break;
 
+            EnsureBaseTransform();
             Transform t = offeringsRoot.transform;
-            Vector3 basePos = t.position;
-            Vector3 baseScale = t.localScale;
+            Vector3 basePos = _basePos;
+            Vector3 baseScale = _baseScale;
 
             offeringsRoot.SetActive(true);
             Revealed = true;

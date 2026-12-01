@@ -307,6 +307,11 @@ namespace NangTani
 
         IEnumerator VillageRoutine()
         {
+            // Recentre une fois le suivi du casque actif (et apres l'introduction).
+            yield return null;
+            yield return null;
+            rig.MoveTo(anchorVillage);
+
             yield return StartCoroutine(fader.FadeTo(0f, 1.5f));
             yield return new WaitForSeconds(1f);
 
