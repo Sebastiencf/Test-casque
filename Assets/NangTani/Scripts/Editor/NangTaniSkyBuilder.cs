@@ -78,7 +78,8 @@ namespace NangTani.EditorTools
                 if (go.name == MistObject || go.name == MoonObject) Object.DestroyImmediate(go);
 
             BuildMist(layout, MistMaterial(mistShader));
-            BuildMoon(MoonMaterial(moonShader));
+            // La lune est maintenant une couche du ciel en spheres (menu 6) : lune + nuages lents + nuages rapides.
+            NangTaniSkySpheres.BuildInScene(scene);
             bool lit = TuneMoonLight(scene);
 
             EditorSceneManager.MarkSceneDirty(scene);

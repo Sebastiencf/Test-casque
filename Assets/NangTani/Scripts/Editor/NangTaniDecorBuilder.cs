@@ -143,6 +143,8 @@ namespace NangTani.EditorTools
             }
 
             ReplaceGreybox(env);
+            NangTaniTempleSetup.Place(env);   // temple en ruine a la place du temple greybox (menu 7)
+            NangTaniChediSetup.Place(env);   // chedi en ruine a la place du chedi greybox (menu 8)
             foreach (var h in layout.houses) BuildHouse(env, h);
             int triangles = BuildVegetation(env, layout.items);
             LimitViewDistance(scene);
